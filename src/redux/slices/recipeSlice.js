@@ -1,4 +1,3 @@
-
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 import axios from "axios";
 
@@ -12,13 +11,17 @@ export const getAllRecipes = createAsyncThunk(
             );
 
             return response.data.recipes;
+
         } catch (error) {
+
             return rejectWithValue(
                 error.response?.data?.message || error.message
             );
+
         }
     }
 );
+
 
 // Initial state
 const initialState = {
@@ -29,69 +32,116 @@ const initialState = {
     error: null
 };
 
+
 // Recipe slice
 const recipeSlice = createSlice({
+
     name: "recipe",
+
     initialState,
 
     reducers: {
 
-        // Add meal to today's plan
+        // Add recipe to today's plan
         addToPlan: (state, action) => {
-            const exists = state.todayPlan.some(
+
+            const alreadyAdded = state.todayPlan.some(
                 recipe => recipe.id === action.payload.id
             );
 
-            if (!exists) {
+            if (!alreadyAdded) {
                 state.todayPlan.push(action.payload);
             }
         },
 
-        // Remove meal from today's plan
+
+        // Remove recipe from today's plan
         removeFromPlan: (state, action) => {
+
             state.todayPlan = state.todayPlan.filter(
                 recipe => recipe.id !== action.payload
             );
+
         },
+
 
         // Add or remove favourite
         toggleFavourite: (state, action) => {
-            const id = action.payload;
 
-            if (state.favourites.includes(id)) {
+            const recipeId = action.payload;
+
+            const alreadyFavourite =
+                state.favourites.includes(recipeId);
+
+            if (alreadyFavourite) {
+
                 state.favourites = state.favourites.filter(
-                    favId => favId !== id
+                    id => id !== recipeId
                 );
+
             } else {
-                state.favourites.push(id);
+
+                state.favourites.push(recipeId);
+
             }
+        },
+
+
+        // Remove directly from favourites
+        removeFavourite: (state, action) => {
+
+            state.favourites = state.favourites.filter(
+                id => id !== action.payload
+            );
+
         }
+
     },
+
 
     extraReducers: (builder) => {
 
+        // API loading
         builder.addCase(getAllRecipes.pending, (state) => {
+
             state.loading = true;
             state.error = null;
+
         });
 
+
+        // API success
         builder.addCase(getAllRecipes.fulfilled, (state, action) => {
+
             state.loading = false;
             state.recipes = action.payload;
+            state.error = null;
+
         });
 
+
+        // API failed
         builder.addCase(getAllRecipes.rejected, (state, action) => {
+
             state.loading = false;
-            state.error = action.payload || action.error.message;
+            state.recipes = [];
+            state.error =
+                action.payload || action.error.message;
+
         });
+
     }
+
 });
+
 
 export const {
     addToPlan,
     removeFromPlan,
-    toggleFavourite
+    toggleFavourite,
+    removeFavourite
 } = recipeSlice.actions;
+
 
 export default recipeSlice.reducer;
 

@@ -2,9 +2,10 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 
-import {getAllRecipes,addToPlan,toggleFavourite}from "../redux/slices/recipeSlice";
+import { getAllRecipes, addToPlan, toggleFavourite } from "../redux/slices/recipeSlice";
 
-import {FaSearch,FaHeart,FaRegHeart,FaClock,FaFire,FaStar,FaUtensils,FaCheck,FaRedo} from "react-icons/fa";
+import { FaSearch, FaHeart, FaRegHeart, FaClock, FaFire, FaStar, FaUtensils, FaCheck, FaRedo } from "react-icons/fa";
+import { Link } from "react-router-dom";
 
 
 // Check whether a recipe is vegetarian
@@ -136,23 +137,32 @@ function MealPlanner() {
                     </div>
 
 
-                    {/* PLAN COUNT */}
-                    <div className="bg-white border border-orange-100 shadow-sm rounded-2xl p-5 flex items-center gap-4">
+                    <div>
+                        {/* PLAN COUNT */}
+                        <div className="bg-white border border-orange-100 shadow-sm rounded-2xl p-5 flex items-center gap-4">
 
-                        <div className="w-14 h-14 bg-orange-100 text-orange-600 rounded-xl flex items-center justify-center text-2xl">
+                            <div className="w-14 h-14 bg-orange-100 text-orange-600 rounded-xl flex items-center justify-center text-2xl">
+                                <FaUtensils />
+                            </div>
+
+                            <div>
+                                <p className="text-sm text-gray-500">
+                                    Today's Planned Meals
+                                </p>
+
+                                <h2 className="text-2xl font-bold text-gray-900">
+                                    {todayPlan.length} Meals
+                                </h2>
+                            </div>
+
+                        </div>
+                        <Link
+                            to="/today-plan"
+                            className="inline-flex items-center mt-3 ms-7 gap-2 bg-orange-500 hover:bg-orange-600 text-white px-5 py-3 rounded-xl font-semibold transition"
+                        >
                             <FaUtensils />
-                        </div>
-
-                        <div>
-                            <p className="text-sm text-gray-500">
-                                Today's Planned Meals
-                            </p>
-
-                            <h2 className="text-2xl font-bold text-gray-900">
-                                {todayPlan.length} Meals
-                            </h2>
-                        </div>
-
+                            View Today's Plan
+                        </Link>
                     </div>
 
                 </div>
@@ -184,7 +194,7 @@ function MealPlanner() {
 
 
                         {/* Food Filter */}
-                        <div className="relative">
+                        <div className="">
 
                             <select
                                 value={foodType}
@@ -225,11 +235,10 @@ function MealPlanner() {
                         <button
                             key={category}
                             onClick={() => setActiveMeal(category)}
-                            className={`px-6 py-3 rounded-full text-sm font-semibold transition duration-300 ${
-                                activeMeal === category
+                            className={`px-6 py-3 rounded-full text-sm font-semibold transition duration-300 ${activeMeal === category
                                     ? "bg-orange-500 text-white shadow-lg shadow-orange-200"
                                     : "bg-white text-gray-600 border border-orange-100 hover:bg-orange-100 hover:text-orange-600"
-                            }`}
+                                }`}
                         >
                             {category === "Breakfast" && "🍳 "}
                             {category === "Lunch" && "🍛 "}
@@ -365,11 +374,10 @@ function MealPlanner() {
 
 
                                             {/* Food Type */}
-                                            <span className={`absolute bottom-3 left-3 px-3 py-1.5 rounded-full text-xs font-bold ${
-                                                vegetarian
+                                            <span className={`absolute bottom-3 left-3 px-3 py-1.5 rounded-full text-xs font-bold ${vegetarian
                                                     ? "bg-green-100 text-green-700"
                                                     : "bg-red-100 text-red-600"
-                                            }`}>
+                                                }`}>
                                                 {vegetarian
                                                     ? "🥬 Vegetarian"
                                                     : "🍗 Non-Vegetarian"}
@@ -432,11 +440,10 @@ function MealPlanner() {
                                                 onClick={() => dispatch(
                                                     addToPlan(recipe)
                                                 )}
-                                                className={`w-full mt-5 py-3 rounded-xl flex items-center justify-center gap-2 font-semibold text-sm transition duration-300 ${
-                                                    isAdded
+                                                className={`w-full mt-5 py-3 rounded-xl flex items-center justify-center gap-2 font-semibold text-sm transition duration-300 ${isAdded
                                                         ? "bg-green-100 text-green-700 cursor-not-allowed"
                                                         : "bg-orange-500 text-white hover:bg-orange-600 shadow-md shadow-orange-100"
-                                                }`}
+                                                    }`}
                                             >
 
                                                 {isAdded ? (
