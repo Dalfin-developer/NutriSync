@@ -6,6 +6,7 @@ import Home from './Pages/Home'
 import MealPlanner from './Pages/MealPlanner'
 import TodayPlan from "./Pages/TodayPlan";
 import Favourites from './Pages/Favourites'
+import NotFound from './Pages/NotFound'
 
 
 function App() {
@@ -16,7 +17,8 @@ function App() {
       <Route path='/' element={<Home/>}/>
       <Route path='/meal-planner' element={<MealPlanner/>}/>
       <Route path='/today-plan' element={<TodayPlan/>}/>
-       <Route path='/favourites' element={<Favourites/>}/>
+      <Route path='/favourites' element={<Favourites/>}/>
+      <Route path='/*' element={<NotFound/>}/>
     </Routes>
     <Footer/>
     </>
